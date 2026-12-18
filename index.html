@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d11">
+  <meta name="description" content="FlipCountdown is a customizable flip-clock countdown that lives on your Windows 11 desktop wallpaper.">
+    <link rel="icon" href="./flipcountdown-logo.svg" type="image/svg+xml">
+  <title>FlipCountdown — Make the wait part of the view</title>
+  <style>
+    @font-face { font-family: Oswald; src: url('./Oswald.ttf') format('truetype'); font-weight: 200 700; font-display: swap; }
+    :root { color-scheme: dark; --bg: #0a0d11; --panel: #11161d; --muted: #a3acb8; --line: #242b34; --lime: #c7f36b; --white: #f4f6f2; font-family: "Segoe UI", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--white); background: radial-gradient(ellipse at 75% 0%, #18252a 0%, transparent 36%), var(--bg); font-size: 17px; line-height: 1.55; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header.wrap { width: calc(100% - clamp(28px, 5vw, 64px)); max-width: none; }
+    header { display:flex; justify-content:space-between; align-items:center; padding: 25px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:700; letter-spacing:.02em; }
+    .brand-logo { display:block; width:48px; height:34px; object-fit:contain; mix-blend-mode:screen; }
+    nav { display:flex; align-items:center; gap:25px; color:#c4cbd2; font-size:15px; }
+    nav a { text-decoration:none; }
+    nav a:hover { color:var(--lime); }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; padding:86px 0 74px; }
+    .hero.wrap { width: calc(100% - clamp(28px, 5vw, 64px)); max-width: none; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--lime); font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 15px var(--lime); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:570px; margin:17px 0 18px; font:600 clamp(48px,7vw,82px)/.98 Oswald, sans-serif; letter-spacing:-.025em; }
+    h1 span { color:var(--lime); }
+    .lead { max-width:520px; color:#b4bdc6; font-size:19px; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:13px; margin:29px 0 13px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:52px; padding:0 21px; border-radius:9px; font-size:16px; font-weight:700; text-decoration:none; transition:transform .16s ease, background .16s ease; }
+    .button:hover { transform:translateY(-2px); }
+    .button-primary { color:#111609; background:var(--lime); box-shadow:0 8px 28px rgba(199,243,107,.14); }
+    .button-primary:hover { background:#d5fb83; }
+    .button-secondary { border:1px solid #3b444e; color:#e7ebef; }
+    .meta { color:#89939e; font-size:14px; }
+    .requirements { margin-top:26px; display:flex; flex-wrap:wrap; gap:9px; }
+    .pill { padding:6px 10px; border:1px solid #2a333d; border-radius:999px; color:#c0c8d0; font-size:13px; }
+    .demo { position:relative; width:100%; max-width:700px; justify-self:end; min-height:375px; display:flex; align-items:center; justify-content:center; padding:32px 22px; overflow:hidden; border:1px solid #2b3840; border-radius:21px; background:linear-gradient(145deg,rgba(30,48,50,.88),rgba(13,18,24,.96) 65%), #11161d; box-shadow:0 28px 90px rgba(0,0,0,.38); container-type:inline-size; }
+    .demo::before,.demo::after { content:""; position:absolute; width:240px; height:240px; border-radius:50%; filter:blur(55px); opacity:.18; pointer-events:none; }
+    .demo::before { top:-120px; right:-35px; background:#a4db61; }
+    .demo::after { bottom:-170px; left:-35px; background:#51a6aa; }
+    .monitor { width:100%; position:relative; z-index:1; }
+    .demo-title { margin:0 0 22px; text-align:center; color:#f5f3e9; font:500 clamp(18px,2.1vw,25px)/1.1 Oswald,sans-serif; letter-spacing:.13em; text-transform:uppercase; text-shadow:0 2px 13px #000; }
+    .clock { display:flex; justify-content:center; align-items:flex-start; gap:clamp(2px,1.7cqw,10px); }
+    .unit { min-width:0; text-align:center; }
+    .pair { display:flex; gap:clamp(2px,.7cqw,4px); }
+    .card { position:relative; display:grid; place-items:center; width:clamp(20px,6.3cqw,47px); height:clamp(38px,12.2cqw,76px); overflow:hidden; border:1px solid #343941; border-radius:6px; color:#f2f1e9; background:linear-gradient(#22272e 49.5%,#0c0f13 49.6%,#20242b 50.4%,#20242b 100%); font:500 clamp(24px,7.4cqw,53px)/1 Oswald,sans-serif; box-shadow:0 6px 15px #0007; }
+    .card::after { position:absolute; top:50%; left:0; right:0; height:1px; content:""; background:#07090c; opacity:.6; }
+    .colon { padding-top:clamp(7px,2.6cqw,13px); color:#d6d9d6; font:300 clamp(18px,4.5cqw,37px)/1 Oswald,sans-serif; }
+    .label { margin-top:9px; color:#aab0b6; font:400 clamp(8px,2.3cqw,10px)/1 Oswald,sans-serif; letter-spacing:.12em; }
+    .demo-caption { margin:24px 0 0; color:#9ba7a7; text-align:center; font-size:13px; }
+    .section { padding:58px 0; border-top:1px solid rgba(255,255,255,.08); }
+    .section-head { max-width:650px; margin-bottom:30px; }
+    .section h2 { margin:11px 0; font:500 clamp(32px,4vw,48px)/1.05 Oswald,sans-serif; letter-spacing:-.01em; }
+    .section-head p,.subtle { color:var(--muted); }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .feature { padding:23px; border:1px solid var(--line); border-radius:13px; background:linear-gradient(145deg,#131920,#0e1217); }
+    .feature-icon { display:grid; place-items:center; width:36px; height:36px; margin-bottom:18px; border-radius:10px; color:var(--lime); background:#c7f36b16; font-size:19px; }
+    .feature h3 { margin-bottom:8px; font-size:18px; }
+    .feature p { margin:0; color:#aab3bd; font-size:15px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
+    .step { padding-top:17px; border-top:1px solid #3a444c; }
+    .step-number { margin-bottom:15px; color:var(--lime); font:500 24px/1 Oswald,sans-serif; }
+    .step h3 { margin-bottom:7px; font-size:17px; }
+    .step p { color:#aab3bd; font-size:15px; }
+    .download-card { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px; border:1px solid #52633b; border-radius:17px; background:linear-gradient(110deg,#1b2617,#111914 70%); }
+    .download-card h2 { margin:0 0 8px; font:500 32px/1.05 Oswald,sans-serif; }
+    .download-card p { margin:0; color:#b7c2b0; }
+    .hash { max-width:100%; overflow-wrap:anywhere; padding:12px 14px; border:1px solid var(--line); border-radius:9px; color:#9ea8b3; background:#0c1015; font:12px/1.6 Consolas,monospace; }
+    .notice { padding:18px 20px; border-left:3px solid #e0ae59; border-radius:5px; color:#c4c0b5; background:#211d15; font-size:15px; }
+    footer { margin-top:30px; padding:28px 0 38px; border-top:1px solid rgba(255,255,255,.08); color:#89939d; font-size:13px; }
+    footer .wrap { display:flex; justify-content:space-between; gap:20px; }
+    @media (max-width:1100px) { .hero { gap:34px; } .demo { padding:28px 14px; } }
+    @media (max-width:800px) { .hero { grid-template-columns:1fr; gap:34px; padding:58px 0; } .demo { width:100%; max-width:620px; min-height:310px; margin:0 auto; } .features { grid-template-columns:repeat(2,minmax(0,1fr)); } .steps { grid-template-columns:1fr; gap:18px; } .download-card { align-items:flex-start; flex-direction:column; } .feature { padding:20px; } }
+    @media (max-width:520px) { .wrap { width:min(100% - 28px,1120px); } header { align-items:flex-start; flex-direction:column; gap:14px; padding:16px 0; } nav { width:100%; justify-content:space-between; gap:10px; font-size:14px; } .hero { padding:42px 0; } h1 { font-size:clamp(48px,13vw,58px); } .lead { font-size:17px; } .actions { align-items:stretch; flex-direction:column; } .actions .button { width:100%; } .demo { min-height:235px; padding:18px 8px; border-radius:15px; } .clock { gap:clamp(1px,1.1cqw,5px); } .demo-title { margin-bottom:18px; font-size:clamp(17px,5.2cqw,21px); letter-spacing:.09em; } .demo-caption { margin-top:20px; font-size:12px; } .features { grid-template-columns:1fr; } .feature { padding:20px; } .section { padding:44px 0; } .download-card { padding:23px; } .download-card .button { width:100%; } footer .wrap { flex-direction:column; } }
+    @media (max-width:360px) { .brand { gap:8px; font-size:16px; } .brand-logo { width:42px; height:30px; } nav { font-size:13px; } .demo { padding-inline:5px; } .clock { gap:1px; } .pair { gap:1px; } .label { letter-spacing:.08em; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="FlipCountdown home"><img class="brand-logo" src="./flipcountdown-logo.svg" alt=""><span>FlipCountdown</span></a>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#download">Download</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Windows 11 desktop wallpaper</div>
+        <h1 id="hero-title">Make the wait part of <span>the view.</span></h1>
+        <p class="lead">A personal countdown that lives behind your desktop icons. Pick a moment, choose a wallpaper, and watch the flip clock count down.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown/releases/download/v1.0.19/FlipCountdown-1.0.19.exe">Download for Windows</a>
+          <a class="button button-secondary" href="#features">Explore features</a>
+        </div>
+        <div class="meta">Version 1.0.19 · Windows 11 · 64-bit · 156 MB download</div>
+        <div class="requirements"><span class="pill">Custom countdowns</span><span class="pill">Images &amp; video</span><span class="pill">Live preview</span></div>
+      </div>
+      <div class="demo" role="img" aria-label="Illustrative flip-clock countdown preview">
+        <div class="monitor">
+          <p class="demo-title">A moment to look forward to</p>
+          <div class="clock" aria-hidden="true">
+            <div class="unit"><div class="pair"><span class="card">0</span><span class="card">8</span></div><div class="label">MONTHS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card">1</span><span class="card">2</span></div><div class="label">DAYS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card">0</span><span class="card">4</span></div><div class="label">HOURS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card">3</span><span class="card">6</span></div><div class="label">MINUTES</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card">5</span><span class="card">9</span></div><div class="label">SECONDS</div></div>
+          </div>
+          <p class="demo-caption">Illustrative preview · your own timer and wallpaper</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Made for the moments ahead</div><h2>Your desktop, counting down to what matters.</h2><p>Set up a personal countdown and shape how it sits on your screen. Your wallpaper and timer settings stay on your PC.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon" aria-hidden="true">◷</div><h3>Real calendar countdown</h3><p>See months, days, hours, minutes and seconds until your chosen local date and time.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">▧</div><h3>Your wallpaper, your framing</h3><p>Use JPG, PNG or MP4. Preview the fit, then adjust horizontal position, vertical position and zoom.</p></article>
+          <article class="feature"><div class="feature-icon" aria-hidden="true">✳</div><h3>A look that feels like yours</h3><p>Choose a built-in theme, move the timer, adjust its size, and set a title for each saved countdown.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Ready in a few minutes</div><h2>Install. Choose. Set your moment.</h2><p>The app runs in the system tray and displays the countdown as a desktop wallpaper behind your icons.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-number">01</div><h3>Download the app</h3><p>Save the Windows 64-bit executable, then open it to start FlipCountdown.</p></article>
+          <article class="step"><div class="step-number">02</div><h3>Set a countdown</h3><p>Choose your target date and time, add a title, and pick one of the available themes.</p></article>
+          <article class="step"><div class="step-number">03</div><h3>Frame your wallpaper</h3><p>Select a JPG, PNG or MP4, then use the live preview sliders to position and zoom the background.</p></article>
+        </div>
+        <div class="notice" style="margin-top:28px"><strong>Requirement</strong> — FlipCountdown uses Microsoft Edge WebView2 Runtime to show the wallpaper. If it is missing, install the official runtime from <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener noreferrer">Microsoft</a>.</div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="download-card">
+          <div><div class="eyebrow">FlipCountdown 1.0.19</div><h2>Start counting down.</h2><p>156 MB · Windows 11, 64-bit · Requires Microsoft Edge WebView2 Runtime.</p></div>
+          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown/releases/download/v1.0.19/FlipCountdown-1.0.19.exe">Download the app</a>
+        </div>
+        <p class="subtle" style="margin:20px 0 8px">SHA-256 checksum</p>
+        <div class="hash">C8F8C0CF55CE62101A9486DCE9CC47539C11F920A933ED06D7D2DA2DEC9E85B5</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>FlipCountdown · Version 1.0.19</span><span>Wallpaper images, videos and settings are stored locally on your PC.</span></div></footer>
+</body>
+</html>
