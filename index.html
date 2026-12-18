@@ -12,7 +12,13 @@
     :root { color-scheme: dark; --bg: #0a0d11; --panel: #11161d; --muted: #a3acb8; --line: #242b34; --lime: #c7f36b; --white: #f4f6f2; font-family: "Segoe UI", Arial, sans-serif; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--white); background: radial-gradient(ellipse at 75% 0%, #18252a 0%, transparent 36%), var(--bg); font-size: 17px; line-height: 1.55; }
+    body { margin: 0; color: var(--white); background: linear-gradient(120deg,rgba(7,9,12,.91),rgba(8,11,18,.86)),var(--page-wallpaper,radial-gradient(ellipse at 75% 0%,#18252a 0%,transparent 36%)),var(--bg); background-attachment:fixed; background-position:center; background-size:cover; font-size: 17px; line-height: 1.55; transition:background-color .25s ease; }
+    body.theme-secret-war { --lime:#9bcfff; --bg:#080c15; --panel:#111a29; --line:#293950; }
+    body.theme-secret-war .demo { border-color:#56749a; }
+    body.theme-secret-war .demo::before { background:#4779d1; }
+    body.theme-secret-war .demo::after { background:#8a59d1; }
+    body.theme-doomsday { --lime:#b9ec68; --bg:#0b0c0b; --panel:#161a15; --line:#343a2a; }
+    .demo,.fan-preview { transition:background .25s ease,border-color .25s ease; }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     header.wrap { width: calc(100% - clamp(28px, 5vw, 64px)); max-width: none; }
@@ -124,17 +130,17 @@
         <div class="meta">Version 1.0.19 · Windows 11 · 64-bit · 156 MB download</div>
         <div class="requirements"><span class="pill">Custom countdowns</span><span class="pill">Images &amp; video</span><span class="pill">Live preview</span></div>
       </div>
-      <div class="demo" role="img" aria-label="Illustrative flip-clock countdown preview">
+      <div class="demo" id="home-countdown" role="region" aria-label="Live fan countdown">
         <div class="monitor">
-          <p class="demo-title">A moment to look forward to</p>
-          <div class="clock" aria-hidden="true">
-            <div class="unit"><div class="pair"><span class="card">0</span><span class="card">8</span></div><div class="label">MONTHS</div></div><span class="colon">:</span>
-            <div class="unit"><div class="pair"><span class="card">1</span><span class="card">2</span></div><div class="label">DAYS</div></div><span class="colon">:</span>
-            <div class="unit"><div class="pair"><span class="card">0</span><span class="card">4</span></div><div class="label">HOURS</div></div><span class="colon">:</span>
-            <div class="unit"><div class="pair"><span class="card">3</span><span class="card">6</span></div><div class="label">MINUTES</div></div><span class="colon">:</span>
-            <div class="unit"><div class="pair"><span class="card">5</span><span class="card">9</span></div><div class="label">SECONDS</div></div>
+          <p class="demo-title" id="home-theme-title">A moment to look forward to</p>
+          <div class="clock" id="home-clock" aria-label="Countdown to selected fan event">
+            <div class="unit"><div class="pair"><span class="card" data-home-unit="months" data-place="tens">0</span><span class="card" data-home-unit="months" data-place="ones">0</span></div><div class="label">MONTHS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card" data-home-unit="days" data-place="tens">0</span><span class="card" data-home-unit="days" data-place="ones">0</span></div><div class="label">DAYS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card" data-home-unit="hours" data-place="tens">0</span><span class="card" data-home-unit="hours" data-place="ones">0</span></div><div class="label">HOURS</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card" data-home-unit="minutes" data-place="tens">0</span><span class="card" data-home-unit="minutes" data-place="ones">0</span></div><div class="label">MINUTES</div></div><span class="colon">:</span>
+            <div class="unit"><div class="pair"><span class="card" data-home-unit="seconds" data-place="tens">0</span><span class="card" data-home-unit="seconds" data-place="ones">0</span></div><div class="label">SECONDS</div></div>
           </div>
-          <p class="demo-caption">Illustrative preview · your own timer and wallpaper</p>
+          <p class="demo-caption" id="home-countdown-caption" aria-live="polite">Choose Doomsday or Secret War below to start its countdown.</p>
         </div>
       </div>
     </section>
@@ -151,7 +157,7 @@
             <img class="fan-wallpaper" src="./doomsday-theme.jpg" alt="Doomsday fan-theme background artwork" loading="lazy" decoding="async">
             <div class="fan-preview-kicker">Doomsday · Final Countdown</div>
             <h3 class="fan-preview-title">The End Is Near</h3>
-            <div class="fan-preview-clock" aria-label="Example countdown"><span class="fan-digit">08</span><span class="fan-digit">12</span><span class="fan-digit">04</span><span class="fan-digit">59</span></div>
+            <div class="fan-preview-clock" id="fan-preview-clock" aria-label="Live countdown"><span class="fan-digit" data-fan-unit="months">00</span><span class="fan-digit" data-fan-unit="days">00</span><span class="fan-digit" data-fan-unit="hours">00</span><span class="fan-digit" data-fan-unit="minutes">00</span><span class="fan-digit" data-fan-unit="seconds">00</span></div>
             <p class="fan-preview-caption">MONTHS · DAYS · HOURS · MINUTES</p>
           </div>
         </div>
@@ -202,11 +208,39 @@
       const note = preview.querySelector(".fan-preview-caption");
       const options = [...document.querySelectorAll("[data-fan-theme]")];
       const themes = {
-        doomsday: { title: "The End Is Near", kicker: "Doomsday · Final Countdown", caption: "MONTHS · DAYS · HOURS · MINUTES", image: "./doomsday-theme.jpg", alt: "Doomsday fan-theme background artwork" },
-        "secret-war": { title: "Worlds Collide", kicker: "Secret War · Beyond The Multiverse", caption: "REALITIES · WORLDS · HOURS · MINUTES", image: "./secret-war-theme.png", alt: "Secret War fan-theme background artwork" }
+        doomsday: { title: "Avengers: Doomsday", panelTitle: "Avengers: Doomsday", kicker: "Doomsday · December 17, 2026", caption: "MONTHS · DAYS · HOURS · MINUTES · SECONDS", image: "./doomsday-theme.jpg", alt: "Doomsday fan-theme background artwork", target: new Date(2026, 11, 17, 0, 0, 0, 0) },
+        "secret-war": { title: "Avengers: Secret Wars", panelTitle: "Avengers: Secret Wars", kicker: "Secret War · December 17, 2027", caption: "MONTHS · DAYS · HOURS · MINUTES · SECONDS", image: "./secret-war-theme.png", alt: "Secret War fan-theme background artwork", target: new Date(2027, 11, 17, 0, 0, 0, 0) }
       };
-      options.forEach(option => option.addEventListener("click", () => {
-        const theme = option.dataset.fanTheme;
+      const homeTitle = document.getElementById("home-theme-title");
+      const homeCaption = document.getElementById("home-countdown-caption");
+      const fanDigits = [...preview.querySelectorAll("[data-fan-unit]")];
+      const homeDigits = [...document.querySelectorAll("[data-home-unit]")];
+      let activeTheme = null;
+      const addMonths = (date, count) => { const result = new Date(date); const day = result.getDate(); result.setDate(1); result.setMonth(result.getMonth() + count); const last = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate(); result.setDate(Math.min(day, last)); return result; };
+      const addDays = (date, count) => { const result = new Date(date); result.setDate(result.getDate() + count); return result; };
+      const calendarDaysBetween = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
+      const countdownParts = target => {
+        const now = new Date();
+        if (target <= now) return { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0, done: true };
+        let months = (target.getFullYear() - now.getFullYear()) * 12 + target.getMonth() - now.getMonth();
+        let cursor = addMonths(now, months);
+        if (cursor > target) { months--; cursor = addMonths(now, months); }
+        let days = calendarDaysBetween(cursor, target);
+        cursor = addDays(cursor, days);
+        if (cursor > target) { days--; cursor = addDays(cursor, -1); }
+        let secondsLeft = Math.max(0, Math.floor((target - cursor) / 1000));
+        const hours = Math.floor(secondsLeft / 3600); secondsLeft %= 3600;
+        const minutes = Math.floor(secondsLeft / 60); const seconds = secondsLeft % 60;
+        return { months, days, hours, minutes, seconds, done: false };
+      };
+      const updateCountdown = () => {
+        if (!activeTheme) return;
+        const theme = themes[activeTheme]; const parts = countdownParts(theme.target);
+        fanDigits.forEach(el => { el.textContent = String(parts[el.dataset.fanUnit]).padStart(2,"0"); });
+        homeDigits.forEach(el => { const value = String(parts[el.dataset.homeUnit]).padStart(2,"0"); el.textContent = el.dataset.place === "tens" ? value[0] : value[1]; });
+        homeCaption.textContent = parts.done ? `${theme.panelTitle} date has passed · December 17, ${theme.target.getFullYear()}` : `Counting down to December 17, ${theme.target.getFullYear()} · local time`;
+      };
+      const selectTheme = theme => {
         preview.classList.toggle("theme-secret-war", theme === "secret-war");
         preview.classList.toggle("theme-doomsday", theme === "doomsday");
         title.textContent = themes[theme].title;
@@ -214,8 +248,20 @@
         note.textContent = themes[theme].caption;
         preview.querySelector(".fan-wallpaper").src = themes[theme].image;
         preview.querySelector(".fan-wallpaper").alt = themes[theme].alt;
-        options.forEach(item => item.setAttribute("aria-selected", String(item === option)));
-      }));
+        homeTitle.textContent = themes[theme].panelTitle;
+        document.body.classList.toggle("theme-secret-war", theme === "secret-war");
+        document.body.classList.toggle("theme-doomsday", theme === "doomsday");
+        document.documentElement.style.setProperty("--page-wallpaper", `url("${themes[theme].image}")`);
+        activeTheme = theme;
+        options.forEach(item => item.setAttribute("aria-selected", String(item.dataset.fanTheme === theme)));
+        try { localStorage.setItem("flipcountdown-fan-theme", theme); } catch (_) {}
+        updateCountdown();
+      };
+      options.forEach(option => option.addEventListener("click", () => selectTheme(option.dataset.fanTheme)));
+      let savedTheme = "doomsday";
+      try { if (themes[localStorage.getItem("flipcountdown-fan-theme")]) savedTheme = localStorage.getItem("flipcountdown-fan-theme"); } catch (_) {}
+      selectTheme(savedTheme);
+      window.setInterval(updateCountdown, 1000);
     })();
   </script>
 </body>
