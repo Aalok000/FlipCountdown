@@ -75,8 +75,10 @@
     .theme-option[aria-selected="true"] { border-color:var(--theme-accent,#c7f36b); background:linear-gradient(145deg,color-mix(in srgb,var(--theme-accent,#c7f36b) 12%,#131920),#0e1217 78%); box-shadow:0 0 24px color-mix(in srgb,var(--theme-accent,#c7f36b) 12%,transparent); }
     .theme-option[data-fan-theme="doomsday"] { --theme-accent:#b9ec68; }
     .theme-option[data-fan-theme="secret-war"] { --theme-accent:#9bcfff; }
+    .theme-option[data-fan-theme="default"] { --theme-accent:#c7f36b; }
     .theme-chip { flex:0 0 42px; height:42px; border-radius:11px; background:radial-gradient(circle at 70% 25%,#e7ff9d,transparent 32%),linear-gradient(145deg,#47672c,#0b1510); box-shadow:0 0 22px #a7dc5b55; }
     .theme-option[data-fan-theme="secret-war"] .theme-chip { background:radial-gradient(circle at 70% 25%,#e5f6ff,transparent 9%),radial-gradient(circle at 70% 25%,#5a8cca,transparent 33%),linear-gradient(145deg,#202f4a,#090d1a); box-shadow:0 0 22px #85bdff55; }
+    .theme-option[data-fan-theme="default"] .theme-chip { background:radial-gradient(circle at 70% 25%,#e7ff9d,transparent 32%),linear-gradient(145deg,#28313a,#11161d); box-shadow:0 0 22px #c7f36b33; }
     .theme-option-copy { display:grid; gap:3px; }
     .theme-option-copy strong { font-size:18px; }
     .theme-option-copy small { color:#aab3bd; font-size:14px; line-height:1.4; }
@@ -147,10 +149,11 @@
 
     <section class="section" id="themes" aria-labelledby="themes-title">
       <div class="wrap">
-        <div class="section-head"><div class="eyebrow">For Marvel fans</div><h2 id="themes-title">Pick your countdown universe.</h2><p>Try two original fan-made color themes. Choose a mood below to preview it.</p></div>
+        <div class="section-head"><div class="eyebrow">Choose your look</div><h2 id="themes-title">Pick a website theme.</h2><p>Use the Default FlipCountdown look or switch the whole page to one of the Marvel fan themes.</p></div>
         <div class="fan-themes">
-          <div class="theme-options" role="tablist" aria-label="Fan theme previews">
-            <button class="theme-option" type="button" role="tab" aria-selected="true" aria-controls="fan-theme-preview" data-fan-theme="doomsday"><span class="theme-chip" aria-hidden="true"></span><span class="theme-option-copy"><strong>Doomsday</strong><small>Ash black, warning red and ember glow.</small></span></button>
+          <div class="theme-options" role="tablist" aria-label="Website themes">
+            <button class="theme-option" type="button" role="tab" aria-selected="false" aria-controls="fan-theme-preview" data-fan-theme="default"><span class="theme-chip" aria-hidden="true"></span><span class="theme-option-copy"><strong>Default</strong><small>Original FlipCountdown dark look and preview.</small></span></button>
+            <button class="theme-option" type="button" role="tab" aria-selected="false" aria-controls="fan-theme-preview" data-fan-theme="doomsday"><span class="theme-chip" aria-hidden="true"></span><span class="theme-option-copy"><strong>Doomsday</strong><small>Ash black, warning red and ember glow.</small></span></button>
             <button class="theme-option" type="button" role="tab" aria-selected="false" aria-controls="fan-theme-preview" data-fan-theme="secret-war"><span class="theme-chip" aria-hidden="true"></span><span class="theme-option-copy"><strong>Secret War</strong><small>Multiverse violet, midnight blue and cosmic light.</small></span></button>
           </div>
           <div class="fan-preview theme-doomsday" id="fan-theme-preview" role="tabpanel" aria-live="polite">
@@ -208,6 +211,7 @@
       const note = preview.querySelector(".fan-preview-caption");
       const options = [...document.querySelectorAll("[data-fan-theme]")];
       const themes = {
+        "default": { title: "A moment to look forward to", panelTitle: "A moment to look forward to", kicker: "FlipCountdown · Your next moment", caption: "MONTHS · DAYS · HOURS · MINUTES · SECONDS", image: "", alt: "", target: null },
         doomsday: { title: "Avengers: Doomsday", panelTitle: "Avengers: Doomsday", kicker: "Doomsday · December 17, 2026", caption: "MONTHS · DAYS · HOURS · MINUTES · SECONDS", image: "./doomsday-theme.jpg", alt: "Doomsday fan-theme background artwork", target: new Date(2026, 11, 17, 0, 0, 0, 0) },
         "secret-war": { title: "Avengers: Secret Wars", panelTitle: "Avengers: Secret Wars", kicker: "Secret War · December 17, 2027", caption: "MONTHS · DAYS · HOURS · MINUTES · SECONDS", image: "./secret-war-theme.png", alt: "Secret War fan-theme background artwork", target: new Date(2027, 11, 17, 0, 0, 0, 0) }
       };
@@ -216,6 +220,7 @@
       const fanDigits = [...preview.querySelectorAll("[data-fan-unit]")];
       const homeDigits = [...document.querySelectorAll("[data-home-unit]")];
       let activeTheme = null;
+      const defaultParts = { months: 8, days: 12, hours: 4, minutes: 36, seconds: 59 };
       const addMonths = (date, count) => { const result = new Date(date); const day = result.getDate(); result.setDate(1); result.setMonth(result.getMonth() + count); const last = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate(); result.setDate(Math.min(day, last)); return result; };
       const addDays = (date, count) => { const result = new Date(date); result.setDate(result.getDate() + count); return result; };
       const calendarDaysBetween = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
@@ -235,7 +240,14 @@
       };
       const updateCountdown = () => {
         if (!activeTheme) return;
-        const theme = themes[activeTheme]; const parts = countdownParts(theme.target);
+        const theme = themes[activeTheme];
+        if (activeTheme === "default") {
+          fanDigits.forEach(el => { el.textContent = String(defaultParts[el.dataset.fanUnit]).padStart(2,"0"); });
+          homeDigits.forEach(el => { const value = String(defaultParts[el.dataset.homeUnit]).padStart(2,"0"); el.textContent = el.dataset.place === "tens" ? value[0] : value[1]; });
+          homeCaption.textContent = "Illustrative preview · your own timer and wallpaper";
+          return;
+        }
+        const parts = countdownParts(theme.target);
         fanDigits.forEach(el => { el.textContent = String(parts[el.dataset.fanUnit]).padStart(2,"0"); });
         homeDigits.forEach(el => { const value = String(parts[el.dataset.homeUnit]).padStart(2,"0"); el.textContent = el.dataset.place === "tens" ? value[0] : value[1]; });
         homeCaption.textContent = parts.done ? `${theme.panelTitle} date has passed · December 17, ${theme.target.getFullYear()}` : `Counting down to December 17, ${theme.target.getFullYear()} · local time`;
@@ -246,19 +258,22 @@
         title.textContent = themes[theme].title;
         kicker.textContent = themes[theme].kicker;
         note.textContent = themes[theme].caption;
-        preview.querySelector(".fan-wallpaper").src = themes[theme].image;
-        preview.querySelector(".fan-wallpaper").alt = themes[theme].alt;
+        const wallpaper = preview.querySelector(".fan-wallpaper");
+        wallpaper.hidden = !themes[theme].image;
+        if (themes[theme].image) wallpaper.src = themes[theme].image;
+        wallpaper.alt = themes[theme].alt;
         homeTitle.textContent = themes[theme].panelTitle;
         document.body.classList.toggle("theme-secret-war", theme === "secret-war");
         document.body.classList.toggle("theme-doomsday", theme === "doomsday");
-        document.documentElement.style.setProperty("--page-wallpaper", `url("${themes[theme].image}")`);
+        if (themes[theme].image) document.documentElement.style.setProperty("--page-wallpaper", `url("${themes[theme].image}")`);
+        else document.documentElement.style.removeProperty("--page-wallpaper");
         activeTheme = theme;
         options.forEach(item => item.setAttribute("aria-selected", String(item.dataset.fanTheme === theme)));
         try { localStorage.setItem("flipcountdown-fan-theme", theme); } catch (_) {}
         updateCountdown();
       };
       options.forEach(option => option.addEventListener("click", () => selectTheme(option.dataset.fanTheme)));
-      let savedTheme = "doomsday";
+      let savedTheme = "default";
       try { if (themes[localStorage.getItem("flipcountdown-fan-theme")]) savedTheme = localStorage.getItem("flipcountdown-fan-theme"); } catch (_) {}
       selectTheme(savedTheme);
       window.setInterval(updateCountdown, 1000);
