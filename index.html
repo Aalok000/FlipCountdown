@@ -67,18 +67,19 @@
     .theme-option { display:flex; width:100%; gap:15px; align-items:center; padding:18px; border:1px solid #29313b; border-radius:13px; text-align:left; color:var(--white); background:linear-gradient(145deg,#131920,#0e1217); cursor:pointer; transition:border-color .18s ease, transform .18s ease, background .18s ease; }
     .theme-option:hover { transform:translateY(-2px); border-color:#788493; }
     .theme-option[aria-selected="true"] { border-color:var(--theme-accent,#c7f36b); background:linear-gradient(145deg,color-mix(in srgb,var(--theme-accent,#c7f36b) 12%,#131920),#0e1217 78%); box-shadow:0 0 24px color-mix(in srgb,var(--theme-accent,#c7f36b) 12%,transparent); }
-    .theme-option[data-fan-theme="doomsday"] { --theme-accent:#ff7058; }
-    .theme-option[data-fan-theme="secret-war"] { --theme-accent:#a994ff; }
-    .theme-chip { flex:0 0 42px; height:42px; border-radius:11px; background:radial-gradient(circle at 70% 25%,#ffbd7a,transparent 32%),linear-gradient(145deg,#7b171c,#160e13); box-shadow:0 0 22px #c93c2d55; }
-    .theme-option[data-fan-theme="secret-war"] .theme-chip { background:radial-gradient(circle at 70% 25%,#f1ecff,transparent 9%),radial-gradient(circle at 70% 25%,#8161ed,transparent 33%),linear-gradient(145deg,#171b52,#090d1a); box-shadow:0 0 22px #7564ff55; }
+    .theme-option[data-fan-theme="doomsday"] { --theme-accent:#b9ec68; }
+    .theme-option[data-fan-theme="secret-war"] { --theme-accent:#9bcfff; }
+    .theme-chip { flex:0 0 42px; height:42px; border-radius:11px; background:radial-gradient(circle at 70% 25%,#e7ff9d,transparent 32%),linear-gradient(145deg,#47672c,#0b1510); box-shadow:0 0 22px #a7dc5b55; }
+    .theme-option[data-fan-theme="secret-war"] .theme-chip { background:radial-gradient(circle at 70% 25%,#e5f6ff,transparent 9%),radial-gradient(circle at 70% 25%,#5a8cca,transparent 33%),linear-gradient(145deg,#202f4a,#090d1a); box-shadow:0 0 22px #85bdff55; }
     .theme-option-copy { display:grid; gap:3px; }
     .theme-option-copy strong { font-size:18px; }
     .theme-option-copy small { color:#aab3bd; font-size:14px; line-height:1.4; }
-    .fan-preview { --fan-accent:#ff7058; --fan-card:#35161a; --fan-deep:#110d12; position:relative; min-height:310px; display:grid; align-content:center; justify-items:center; gap:14px; overflow:hidden; padding:30px; border:1px solid color-mix(in srgb,var(--fan-accent) 40%,#252b35); border-radius:18px; background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--fan-accent) 25%,transparent),transparent 40%),radial-gradient(ellipse at 18% 90%,color-mix(in srgb,var(--fan-accent) 18%,transparent),transparent 35%),linear-gradient(145deg,var(--fan-card),var(--fan-deep) 70%); transition:background .25s ease,border-color .25s ease; }
+    .fan-preview { --fan-accent:#b9ec68; --fan-card:#1d2d1b; --fan-deep:#080d0b; position:relative; min-height:310px; display:grid; align-content:center; justify-items:center; gap:14px; overflow:hidden; padding:30px; border:1px solid color-mix(in srgb,var(--fan-accent) 40%,#252b35); border-radius:18px; background:linear-gradient(145deg,var(--fan-card),var(--fan-deep) 70%); isolation:isolate; transition:border-color .25s ease; }
+    .fan-wallpaper { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:.58; filter:saturate(.8); }
     .fan-preview::before,.fan-preview::after { position:absolute; content:""; pointer-events:none; }
-    .fan-preview::before { inset:0; opacity:.34; background:repeating-linear-gradient(135deg,transparent 0 31px,color-mix(in srgb,var(--fan-accent) 15%,transparent) 32px 33px,transparent 34px 76px); mask-image:linear-gradient(120deg,#000,transparent 72%); }
-    .fan-preview::after { width:190px; height:190px; right:-44px; top:-76px; border:1px solid color-mix(in srgb,var(--fan-accent) 42%,transparent); border-radius:50%; box-shadow:0 0 0 18px color-mix(in srgb,var(--fan-accent) 8%,transparent),0 0 0 39px color-mix(in srgb,var(--fan-accent) 5%,transparent); }
-    .fan-preview.theme-secret-war { --fan-accent:#a994ff; --fan-card:#191a45; --fan-deep:#090d1a; }
+    .fan-preview::before { z-index:-1; inset:0; background:linear-gradient(145deg,rgba(7,10,11,.76),rgba(7,10,11,.55) 54%,rgba(7,10,11,.74)),repeating-linear-gradient(135deg,transparent 0 31px,color-mix(in srgb,var(--fan-accent) 15%,transparent) 32px 33px,transparent 34px 76px); }
+    .fan-preview::after { z-index:-1; width:190px; height:190px; right:-44px; top:-76px; border:1px solid color-mix(in srgb,var(--fan-accent) 42%,transparent); border-radius:50%; box-shadow:0 0 0 18px color-mix(in srgb,var(--fan-accent) 8%,transparent),0 0 0 39px color-mix(in srgb,var(--fan-accent) 5%,transparent); }
+    .fan-preview.theme-secret-war { --fan-accent:#9bcfff; --fan-card:#1b263b; --fan-deep:#080c15; }
     .fan-preview-kicker,.fan-preview-title,.fan-preview-clock,.fan-preview-caption { position:relative; z-index:1; }
     .fan-preview-kicker { color:var(--fan-accent); font-size:12px; font-weight:800; letter-spacing:.18em; text-align:center; text-transform:uppercase; }
     .fan-preview-title { margin:0; color:#f4f3ff; font:500 clamp(25px,4vw,42px)/1.05 Oswald,sans-serif; letter-spacing:.07em; text-align:center; text-transform:uppercase; text-shadow:0 0 24px color-mix(in srgb,var(--fan-accent) 46%,transparent); }
@@ -147,13 +148,14 @@
             <button class="theme-option" type="button" role="tab" aria-selected="false" aria-controls="fan-theme-preview" data-fan-theme="secret-war"><span class="theme-chip" aria-hidden="true"></span><span class="theme-option-copy"><strong>Secret War</strong><small>Multiverse violet, midnight blue and cosmic light.</small></span></button>
           </div>
           <div class="fan-preview theme-doomsday" id="fan-theme-preview" role="tabpanel" aria-live="polite">
+            <img class="fan-wallpaper" src="./doomsday-theme.jpg" alt="Doomsday fan-theme background artwork" loading="lazy" decoding="async">
             <div class="fan-preview-kicker">Doomsday · Final Countdown</div>
             <h3 class="fan-preview-title">The End Is Near</h3>
             <div class="fan-preview-clock" aria-label="Example countdown"><span class="fan-digit">08</span><span class="fan-digit">12</span><span class="fan-digit">04</span><span class="fan-digit">59</span></div>
             <p class="fan-preview-caption">MONTHS · DAYS · HOURS · MINUTES</p>
           </div>
         </div>
-        <p class="fan-note">Unofficial fan-made color concepts for Marvel fans. No official characters, logos or artwork are used.</p>
+        <p class="fan-note">Unofficial fan-made previews using supplied artwork. Marvel names, logos and imagery belong to their respective owners. This site is not affiliated with Marvel.</p>
       </div>
     </section>
 
@@ -200,8 +202,8 @@
       const note = preview.querySelector(".fan-preview-caption");
       const options = [...document.querySelectorAll("[data-fan-theme]")];
       const themes = {
-        doomsday: { title: "The End Is Near", kicker: "Doomsday · Final Countdown", caption: "MONTHS · DAYS · HOURS · MINUTES" },
-        "secret-war": { title: "Worlds Collide", kicker: "Secret War · Beyond The Multiverse", caption: "REALITIES · WORLDS · HOURS · MINUTES" }
+        doomsday: { title: "The End Is Near", kicker: "Doomsday · Final Countdown", caption: "MONTHS · DAYS · HOURS · MINUTES", image: "./doomsday-theme.jpg", alt: "Doomsday fan-theme background artwork" },
+        "secret-war": { title: "Worlds Collide", kicker: "Secret War · Beyond The Multiverse", caption: "REALITIES · WORLDS · HOURS · MINUTES", image: "./secret-war-theme.png", alt: "Secret War fan-theme background artwork" }
       };
       options.forEach(option => option.addEventListener("click", () => {
         const theme = option.dataset.fanTheme;
@@ -210,6 +212,8 @@
         title.textContent = themes[theme].title;
         kicker.textContent = themes[theme].kicker;
         note.textContent = themes[theme].caption;
+        preview.querySelector(".fan-wallpaper").src = themes[theme].image;
+        preview.querySelector(".fan-wallpaper").alt = themes[theme].alt;
         options.forEach(item => item.setAttribute("aria-selected", String(item === option)));
       }));
     })();
