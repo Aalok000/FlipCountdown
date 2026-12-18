@@ -1,14 +1,10 @@
-# FlipCountdown website
+# FlipCountdown download website
 
-A responsive, static landing page for the FlipCountdown Windows app. Open `index.html` locally to preview it. The public download button links to the Windows app attached to the [v1.0.19 GitHub release](https://github.com/Aalok000/FlipCountdown/releases/tag/v1.0.19).
+This is a self-contained static landing page. Open `dist/index.html` in a browser to preview it locally. The download button serves the included Windows app at `dist/download/FlipCountdown-1.0.19.exe`.
 
-## Files
+The page includes an SHA-256 checksum for the download. The Oswald font in `dist/assets` is distributed under the SIL Open Font License. Its license is included as `dist/assets/OFL.txt`.
 
-- `index.html` is the complete website.
-- `flipcountdown-logo.svg` is the cropped flip-clock logo used in the header and favicon.
-- `flipcountdown-logo-source.png` preserves the original provided logo image.
-- `Oswald.ttf` and `OFL.txt` provide the Oswald font and its SIL Open Font License.
+The header and favicon use the provided flip-clock logo. `flipcountdown-logo.svg` crops the original PNG through an SVG viewBox, so the supplied image itself is preserved in `flipcountdown-logo-source.png`.
 
-## Hosting
+To publish with a static host, deploy the contents of `dist`. The hosting manifest is in `.openai/hosting.json`.
 
-The site can be hosted with GitHub Pages from the repository's `main` branch and root folder. The 156 MB app installer is distributed as a GitHub Release asset because it exceeds GitHub's 100 MB per-file limit for normal Git commits.
