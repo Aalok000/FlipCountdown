@@ -103,6 +103,24 @@
     .download-card { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px; border:1px solid #52633b; border-radius:17px; background:linear-gradient(110deg,#1b2617,#111914 70%); }
     .download-card h2 { margin:0 0 8px; font:500 32px/1.05 Oswald,sans-serif; }
     .download-card p { margin:0; color:#b7c2b0; }
+    .support-card { position:relative; display:grid; grid-template-columns:1fr auto; align-items:center; gap:26px; overflow:hidden; padding:32px; border:1px solid #705c9d; border-radius:20px; background:radial-gradient(circle at 88% 18%,#694b9b55,transparent 35%),linear-gradient(135deg,#241d36,#111923 72%); }
+    .support-card::after { position:absolute; content:"☕"; right:28px; bottom:-28px; color:#e4c6ff1c; font-size:145px; transform:rotate(-12deg); pointer-events:none; }
+    .support-copy,.support-pay { position:relative; z-index:1; }
+    .support-card h2 { margin:0 0 9px; color:#fbf7ff; font:500 clamp(28px,4vw,42px)/1.05 Oswald,sans-serif; letter-spacing:.01em; }
+    .support-card p { max-width:590px; margin:0; color:#c8bfd5; font-size:16px; line-height:1.6; }
+    .support-pay { display:grid; gap:10px; min-width:255px; padding:16px; border:1px solid #b68ce466; border-radius:14px; background:#0c1018aa; box-shadow:0 12px 32px #0004; }
+    .support-label { color:#a99ab9; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .support-handle { overflow-wrap:anywhere; color:#f5eaff; font:600 18px/1.2 Consolas,monospace; }
+    .support-amounts { display:flex; flex-wrap:wrap; gap:8px; }
+    .support-amount { min-height:42px; padding:9px 13px; border:1px solid #b68ce466; color:#efe6ff; background:#2a2140; }
+    .support-amount:hover,.support-amount:focus-visible { border-color:#c7f36b; background:#3a2d57; }
+    .support-custom { display:flex; gap:8px; align-items:stretch; }
+    .support-custom input { width:100%; min-width:0; min-height:42px; padding:9px 12px; border:1px solid #b68ce466; border-radius:8px; color:#f5eaff; background:#141020; font:600 16px/1 Consolas,monospace; }
+    .support-custom input:focus-visible { outline:2px solid #c7f36b; outline-offset:2px; }
+    .support-custom .button { flex:0 0 auto; min-height:42px; padding:9px 12px; font-size:14px; }
+    .support-actions { display:flex; align-items:center; gap:10px; }
+    .support-actions .button { padding:10px 14px; font-size:14px; }
+    .support-status { min-height:1.2em; color:#c7f36b; font-size:13px; }
     .hash { max-width:100%; overflow-wrap:anywhere; padding:12px 14px; border:1px solid var(--line); border-radius:9px; color:#9ea8b3; background:#0c1015; font:12px/1.6 Consolas,monospace; }
     .notice { padding:18px 20px; border-left:3px solid #e0ae59; border-radius:5px; color:#c4c0b5; background:#211d15; font-size:15px; }
     footer { margin-top:30px; padding:28px 0 38px; border-top:1px solid rgba(255,255,255,.08); color:#89939d; font-size:13px; }
@@ -110,6 +128,8 @@
     @media (max-width:1100px) { .hero { gap:34px; } .demo { padding:28px 14px; } }
     @media (max-width:800px) { .hero { grid-template-columns:1fr; gap:34px; padding:58px 0; } .demo { width:100%; max-width:620px; min-height:310px; margin:0 auto; } .features { grid-template-columns:repeat(2,minmax(0,1fr)); } .steps { grid-template-columns:1fr; gap:18px; } .download-card { align-items:flex-start; flex-direction:column; } .feature { padding:20px; } .fan-themes { grid-template-columns:1fr; } .theme-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:520px) { .wrap { width:min(100% - 28px,1120px); } header { align-items:flex-start; flex-direction:column; gap:14px; padding:16px 0; } nav { width:100%; justify-content:space-between; gap:10px; font-size:14px; } .hero { padding:42px 0; } h1 { font-size:clamp(48px,13vw,58px); } .lead { font-size:17px; } .actions { align-items:stretch; flex-direction:column; } .actions .button { width:100%; } .demo { min-height:235px; padding:18px 8px; border-radius:15px; } .clock { gap:clamp(1px,1.1cqw,5px); } .demo-title { margin-bottom:18px; font-size:clamp(17px,5.2cqw,21px); letter-spacing:.09em; } .demo-caption { margin-top:20px; font-size:12px; } .features { grid-template-columns:1fr; } .feature { padding:20px; } .section { padding:44px 0; } .download-card { padding:23px; } .download-card .button { width:100%; } footer .wrap { flex-direction:column; } .theme-options { grid-template-columns:1fr; } .theme-option { padding:15px; } .fan-preview { min-height:270px; padding:22px 12px; } .fan-preview-clock { gap:5px; } .fan-digit { min-width:clamp(36px,11vw,54px); padding:8px 6px; } }
+    @media (max-width:800px) { .support-card { grid-template-columns:1fr; } .support-pay { width:min(100%,360px); } }
+    @media (max-width:520px) { .support-card { padding:23px; } .support-pay { min-width:0; width:auto; } .support-custom { flex-direction:column; } .support-custom .button { width:100%; } }
     @media (max-width:360px) { .brand { gap:8px; font-size:16px; } .brand-logo { width:42px; height:30px; } nav { font-size:13px; } .demo { padding-inline:5px; } .clock { gap:1px; } .pair { gap:1px; } .label { letter-spacing:.08em; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
   </style>
@@ -117,7 +137,7 @@
 <body>
   <header class="wrap">
     <a class="brand" href="#top" aria-label="FlipCountdown home"><img class="brand-logo" src="./flipcountdown-logo.svg" alt=""><span>FlipCountdown</span></a>
-    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#themes">Fan themes</a><a href="#setup">Setup</a><a href="#download">Download</a></nav>
+    <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#themes">Fan themes</a><a href="#setup">Setup</a><a href="#download">Download</a><a href="#support">Support</a></nav>
   </header>
   <main id="top">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -126,10 +146,10 @@
         <h1 id="hero-title">Make the wait part of <span>the view.</span></h1>
         <p class="lead">A personal countdown that lives behind your desktop icons. Pick a moment, choose a wallpaper, and watch the flip clock count down.</p>
         <div class="actions">
-          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown-App/releases/download/v1.0.19/FlipCountdown.exe">Download for Windows</a>
+          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown-App/releases/download/v1.0.37/FlipCountdown.exe">Download for Windows</a>
           <a class="button button-secondary" href="#features">Explore features</a>
         </div>
-        <div class="meta">Version 1.0.19 · Windows 11 · 64-bit · 156 MB download</div>
+        <div class="meta">Version 1.0.37 · Windows 11 · 64-bit · 156 MB download</div>
         <div class="requirements"><span class="pill">Custom countdowns</span><span class="pill">Images &amp; video</span><span class="pill">Live preview</span></div>
       </div>
       <div class="demo" id="home-countdown" role="region" aria-label="Live fan countdown">
@@ -194,15 +214,41 @@
     <section class="section" id="download">
       <div class="wrap">
         <div class="download-card">
-          <div><div class="eyebrow">FlipCountdown 1.0.19</div><h2>Start counting down.</h2><p>156 MB · Windows 11, 64-bit · Requires Microsoft Edge WebView2 Runtime.</p></div>
-          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown-App/releases/download/v1.0.19/FlipCountdown.exe">Download the app</a>
+          <div><div class="eyebrow">FlipCountdown 1.0.37</div><h2>Start counting down.</h2><p>156 MB · Windows 11, 64-bit · Requires Microsoft Edge WebView2 Runtime.</p></div>
+          <a class="button button-primary" href="https://github.com/Aalok000/FlipCountdown-App/releases/download/v1.0.37/FlipCountdown.exe">Download the app</a>
         </div>
         <p class="subtle" style="margin:20px 0 8px">SHA-256 checksum</p>
-        <div class="hash">C8F8C0CF55CE62101A9486DCE9CC47539C11F920A933ED06D7D2DA2DEC9E85B5</div>
+        <div class="hash">AA0DC571E6384BA39ED9830297CE601A5966A1DC02066FC643D516E8748D11E2</div>
+      </div>
+    </section>
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support-card">
+          <div class="support-copy">
+            <div class="eyebrow">Keep the flips coming</div>
+            <h2 id="support-title">Buy the maker a coffee.</h2>
+            <p>Enjoying FlipCountdown? A small tip helps me keep polishing the wallpaper experience, fixing bugs, and shipping new themes. No pressure — the app stays free.</p>
+          </div>
+          <div class="support-pay">
+            <div class="support-label">Choose an amount · minimum ₹99</div>
+            <div class="support-amounts" role="group" aria-label="Choose a support amount">
+              <button class="button support-amount" type="button" data-support-amount="99">₹99</button>
+              <button class="button support-amount" type="button" data-support-amount="199">₹199</button>
+            </div>
+            <div class="support-label">Other amount</div>
+            <div class="support-custom">
+              <input id="support-custom-amount" type="number" min="99" step="1" inputmode="numeric" placeholder="Enter amount" aria-label="Other support amount in Indian rupees">
+              <button class="button button-primary" id="pay-custom-support" type="button">Pay via UPI</button>
+            </div>
+            <div class="support-label">UPI / payment handle</div>
+            <div class="support-handle" id="support-handle">aalok07@ptaxis</div>
+            <div class="support-actions"><button class="button button-primary" id="copy-support" type="button">Copy handle</button><span class="support-status" id="support-status" aria-live="polite"></span></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>FlipCountdown · Version 1.0.19</span><span>Wallpaper images, videos and settings are stored locally on your PC.</span></div></footer>
+  <footer><div class="wrap"><span>FlipCountdown · Version 1.0.37</span><span>Wallpaper images, videos and settings are stored locally on your PC.</span></div></footer>
   <script>
     (() => {
       const preview = document.getElementById("fan-theme-preview");
@@ -273,6 +319,36 @@
         updateCountdown();
       };
       options.forEach(option => option.addEventListener("click", () => selectTheme(option.dataset.fanTheme)));
+      const copySupport = document.getElementById("copy-support");
+      const supportHandle = document.getElementById("support-handle");
+      const supportStatus = document.getElementById("support-status");
+      copySupport.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(supportHandle.textContent.trim()); supportStatus.textContent = "Copied!"; }
+        catch (_) { supportStatus.textContent = "Select and copy the handle above."; }
+        window.setTimeout(() => { supportStatus.textContent = ""; }, 2600);
+      });
+      const supportAmounts = [...document.querySelectorAll("[data-support-amount]")];
+      const customSupportAmount = document.getElementById("support-custom-amount");
+      const payCustomSupport = document.getElementById("pay-custom-support");
+      const upiName = "Aalok Tomer";
+      const minimumSupportAmount = 99;
+      const makeUpiUrl = amount => `upi://pay?pa=${encodeURIComponent(supportHandle.textContent.trim())}&pn=${encodeURIComponent(upiName)}&am=${encodeURIComponent(amount)}&cu=INR`;
+      const openUpiForAmount = rawAmount => {
+        const amount = Math.floor(Number(rawAmount));
+        if (!Number.isFinite(amount) || amount < minimumSupportAmount) {
+          supportStatus.textContent = `Minimum support amount is ₹${minimumSupportAmount}.`;
+          return false;
+        }
+        supportStatus.textContent = `Opening UPI for ₹${amount}…`;
+        window.location.href = makeUpiUrl(amount);
+        window.setTimeout(() => {
+          if (supportStatus.textContent.startsWith("Opening UPI")) supportStatus.textContent = "No UPI app opened? Use Copy handle.";
+        }, 1400);
+        return true;
+      };
+      supportAmounts.forEach(button => button.addEventListener("click", () => openUpiForAmount(button.dataset.supportAmount)));
+      payCustomSupport.addEventListener("click", () => openUpiForAmount(customSupportAmount.value));
+      customSupportAmount.addEventListener("keydown", event => { if (event.key === "Enter") openUpiForAmount(customSupportAmount.value); });
       let savedTheme = "default";
       try { if (themes[localStorage.getItem("flipcountdown-fan-theme")]) savedTheme = localStorage.getItem("flipcountdown-fan-theme"); } catch (_) {}
       selectTheme(savedTheme);
@@ -281,4 +357,5 @@
   </script>
 </body>
 </html>
+
 
